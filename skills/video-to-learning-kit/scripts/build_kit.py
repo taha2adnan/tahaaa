@@ -13,7 +13,7 @@ kit.json schema (fields marked ? are optional):
   "type": "training-kit" | "course",
   "lang": "ar" | "en" | ...,               # "ar", "fa", "he", "ur" render right-to-left
   "title": str, "subtitle"?: str,
-  "source"?: {"title": str, "url": str},     # the video; lesson timestamps link into it
+  "source"?: {"title": str, "url": str, "duration_sec"?: int},  # the video; timestamps link into it
   "audience"?: str, "duration"?: str, "prerequisites"?: [str],
   "objectives": [str],                        # overall learning objectives
   "modules": [{
@@ -27,6 +27,7 @@ kit.json schema (fields marked ? are optional):
         "key_points"?: [str],
         "activity"?: {"title": str, "type"?: str, "duration"?: str, "steps": [str], "deliverable"?: str},
         "facilitator_notes"?: str,
+        "tool_html"?: str,                    # optional trusted HTML+JS widget (e.g. a calculator), inserted as-is
         "quiz": [{"q": str, "options": [str], "answer": int, "explain"?: str}]
      }]
   }],
@@ -79,6 +80,7 @@ def esc(s):
 def inline(s):
     s = esc(s)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![*\w])\*(?!\s)(.+?)(?<!\s)\*(?![*\w])", r"<em>\1</em>", s)
     s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
     return s
 
@@ -158,9 +160,10 @@ def quiz_html(items, qid_prefix, T):
             f'<label class="opt"><input type="radio" name="{qid}" value="{j}"> <span>{inline(o)}</span></label>'
             for j, o in enumerate(q["options"]))
         parts.append(
-            f'<div class="q" data-qid="{qid}" data-answer="{int(q["answer"])}" '
-            f'data-explain="{esc(q.get("explain", ""))}" data-correct-text="{esc(q["options"][int(q["answer"])])}">'
+            f'<div class="q" data-qid="{qid}" data-answer="{int(q["answer"])}">'
             f'<p class="qtext"><b>{i + 1}.</b> {inline(q["q"])}</p>{opts}'
+            f'<template class="explain">{inline(q.get("explain", ""))}</template>'
+            f'<template class="correct">{inline(q["options"][int(q["answer"])])}</template>'
             f'<button class="btn check" type="button">{T["check"]}</button><div class="fb" aria-live="polite"></div></div>')
     return "".join(parts)
 
@@ -209,6 +212,7 @@ def build(kit, brand, base: Path):
                        f'{" <small>(" + extra + ")</small>" if extra else ""}</h4><ol>{steps}</ol>{deliv}</div>')
             beyond = (f'<div class="box beyond"><h4>➕ {T["beyond"]}</h4>{md(les["beyond_video"])}</div>'
                       if les.get("beyond_video") else "")
+            tool = f'<div class="box tool">{les["tool_html"]}</div>' if les.get("tool_html") else ""
             notes = (f'<details class="box notes"><summary>{T["notes"]}</summary>{md(les["facilitator_notes"])}</details>'
                      if les.get("facilitator_notes") else "")
             quiz = (f'<div class="box quiz" data-quiz="{lid}"><h4>✅ {T["quiz"]}</h4>'
@@ -219,7 +223,7 @@ def build(kit, brand, base: Path):
                 f'{objs_box}'
                 f'{refs}<div class="content">{md(les.get("content", ""))}</div>{beyond}'
                 f'{kp_box}'
-                f'{act}{notes}{quiz}</article>')
+                f'{act}{tool}{notes}{quiz}</article>')
         toc.append("</ol></li>")
         body.append("</section>")
 
@@ -332,7 +336,8 @@ function render(q){{
   opts[ans].classList.add('ok'); if(st!==ans) opts[st].classList.add('bad');
   opts[st].querySelector('input').checked=true;
   fb.className='fb '+(st===ans?'ok':'bad');
-  fb.innerHTML=(st===ans?'✔ '+T.correct:'✘ '+T.wrong+' '+q.dataset.correctText)+(q.dataset.explain?'<small>'+q.dataset.explain+'</small>':'');
+  const ex=q.querySelector('template.explain').innerHTML, ct=q.querySelector('template.correct').innerHTML;
+  fb.innerHTML=(st===ans?'✔ '+T.correct:'✘ '+T.wrong+' '+ct)+(ex.trim()?'<small>'+ex+'</small>':'');
 }}
 function scores(){{
   let done=0,total=0;
@@ -381,6 +386,25 @@ def main():
     for where, q in items:
         if not (0 <= int(q.get("answer", -1)) < len(q.get("options", []))):
             problems.append(f"bad answer index: {where}")
+    dur = (kit.get("source") or {}).get("duration_sec")
+    for m in kit.get("modules", []):
+        for l in m.get("lessons", []):
+            if 0 < len(l.get("quiz", [])) < 3:
+                problems.append(f"fewer than 3 quiz questions: {l['title']}")
+            if kit.get("type") == "training-kit":
+                if not l.get("activity"):
+                    problems.append(f"training-kit lesson without activity: {l['title']}")
+                if not l.get("facilitator_notes"):
+                    problems.append(f"training-kit lesson without facilitator notes: {l['title']}")
+            for r in l.get("video_refs", []):
+                if dur and r.get("t", 0) > dur:
+                    problems.append(f"video_ref {r['t']}s beyond video length ({dur}s): {l['title']}")
+    if len(items) >= 6:
+        from collections import Counter
+        c = Counter(int(q.get("answer", -1)) for _, q in items)
+        top, n = c.most_common(1)[0]
+        if n / len(items) > 0.5:
+            problems.append(f"answer position {top} is correct in {n}/{len(items)} questions; vary it")
     for p in problems:
         print("[warn]", p, file=sys.stderr)
     Path(a.out).write_text(build(kit, brand, base), encoding="utf-8")

@@ -39,6 +39,10 @@ python <skill>/scripts/get_transcript.py "<url or file>" --out out/<name>/work -
 
 It also accepts a pasted transcript saved as `.txt` (YouTube's "Show transcript" text, or lines
 like `(0:00) text` / `[00:00] text`). Save what the user pasted to a file and pass that file.
+Pasted text has no metadata, so pass `--title "<title>"` and `--duration m:ss` if you know them
+(otherwise the last segment's end is estimated). If the text is a translation of the spoken language
+(e.g. an English rendering of an Arabic video), add `--translated-from ar`. Then treat quotes as
+paraphrase, and fix literal mistranslations with an editor's note.
 For a URL, the script tries uploaded subtitles, then YouTube's auto-captions (cleaning their rolling
 duplicate lines), then downloads the audio and runs faster-whisper. It writes `transcript.md`
 (readable, `[mm:ss]` per paragraph), `transcript.json` (segments), `transcript.srt` and `meta.json`
@@ -86,8 +90,12 @@ The renderer gives one offline-capable HTML file: cover with logo and brand colo
 contents, lessons with "watch in video" chips that jump to `?t=` in the source, activities,
 facilitator notes, an instant-feedback quiz after every lesson, a final exam, a progress bar
 saved in the browser, and a print layout. Use it rather than hand-writing quiz HTML, so every kit
-behaves the same and the answer keys are validated. Its warnings (lesson without quiz, bad answer
-index) must be fixed, not ignored.
+behaves the same and the answer keys are validated. Its warnings (missing quiz/activity/notes,
+bad answer index, answers bunched on one position, timestamps past the video's end) must be
+fixed, not ignored. Set `source.duration_sec` so that last check can run. Text fields support
+light markdown (**bold**, *italic*, `code`, lists). When a lesson teaches a calculation, add a
+small `tool_html` widget (e.g. a U-value or payback calculator): learners remember what they
+can try out.
 
 ## 3. Honesty rules (why they matter)
 

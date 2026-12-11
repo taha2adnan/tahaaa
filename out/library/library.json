@@ -1,0 +1,19 @@
+{
+  "/home/user/tahaaa/out/notebooklm-vs-claude-code": {
+    "title": "NotebookLM vs Claude Code: one YouTube link to a full learning kit (working title)",
+    "url": "https://youtu.be/0Fwwh8GT_kc",
+    "channel": null,
+    "added": "2026-12-11",
+    "files": [
+      "content_plan.csv",
+      "content_plan.md",
+      "course.html",
+      "explainer.html",
+      "ideas_beyond.md",
+      "summary.md",
+      "training_kit.html",
+      "transcript.md"
+    ],
+    "summary": "The creator argues that NotebookLM is an excellent, free-to-start tool for studying a video, but that it stops short for work: it only imports public videos with subtitles, its outputs live in Google's templates rather than your branding, the free tier caps each notebook, and you repeat the same…"
+  }
+}

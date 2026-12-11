@@ -116,6 +116,8 @@ def fmt_srt(sec: float) -> str:
 
 
 def paragraphs(segs, every=30.0):
+    if every <= 0:  # keep the source's own segmentation (pasted transcripts)
+        return [(s["start"], s["text"]) for s in segs]
     out, cur, cur_start = [], [], None
     for s in segs:
         if cur_start is None:
@@ -143,7 +145,8 @@ def write_outputs(segs, meta, out: Path):
         md += ["", "## Chapters"]
         md += [f"- [{fmt_mmss(c['start_time'])}] {c['title']}" for c in meta["chapters"]]
     md += ["", "## Transcript", ""]
-    md += [f"**[{fmt_mmss(t)}]** {p}\n" for t, p in paragraphs(segs)]
+    every = 0 if meta.get("transcript_source") == "pasted-text" else 30.0
+    md += [f"**[{fmt_mmss(t)}]** {p}\n" for t, p in paragraphs(segs, every)]
     (out / "transcript.md").write_text("\n".join(md), encoding="utf-8")
     meta["segments"] = len(segs)
     meta["words"] = sum(len(s["text"].split()) for s in segs)
@@ -227,6 +230,9 @@ def main():
     ap.add_argument("--langs", default="ar,en", help="preferred caption languages, in order")
     ap.add_argument("--whisper-model", default="small", help="tiny|base|small|medium|large-v3")
     ap.add_argument("--force-whisper", action="store_true")
+    ap.add_argument("--title", help="title to use when the source has none (pasted text, local files)")
+    ap.add_argument("--duration", help="video length, e.g. 5:12, when the source does not give it")
+    ap.add_argument("--translated-from", help="language code of the original audio, if the transcript is a translation")
     a = ap.parse_args()
     out = Path(a.out)
     langs = [l.strip() for l in a.langs.split(",") if l.strip()]
@@ -244,7 +250,8 @@ def main():
             meta.update(transcript_source=f"file{p.suffix}", transcript_language="as-file")
         elif p.suffix.lower() in TEXT_EXT:
             raw = p.read_text(encoding="utf-8", errors="replace")
-            segs = parse_plain(raw)
+            dur = _ts_to_sec(a.duration) if a.duration else None
+            segs = parse_plain(raw, dur)
             m = re.search(r"https?://(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)[\w-]+", raw)
             if m:
                 meta["url"] = m.group(0)
@@ -257,6 +264,15 @@ def main():
 
     if not segs:
         sys.exit("no transcript text was found")
+    if a.title:
+        meta["title"] = a.title
+    if a.duration:
+        meta["duration_sec"] = int(_ts_to_sec(a.duration))
+    elif not meta.get("duration_sec"):
+        meta["duration_sec"] = None
+        meta["duration_note"] = "unknown; last segment end is estimated from its word count"
+    if a.translated_from:
+        meta["translated_from"] = a.translated_from
     write_outputs(segs, meta, out)
     print(json.dumps({k: meta.get(k) for k in ("title", "channel", "duration_sec", "transcript_source",
                                                  "transcript_language", "segments", "words")},

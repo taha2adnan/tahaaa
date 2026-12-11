@@ -1,0 +1,142 @@
+{
+ "type": "course",
+ "lang": "en",
+ "title": "Turning Videos into Learning Material with AI: Zero to Expert",
+ "subtitle": "A self-paced course built on one short Arabic video (English rendering). The video supplies the core comparison and workflow; most of the advanced material is marked \"Beyond the video\".",
+ "source": {"title": "NotebookLM vs Claude Code (YouTube, Arabic)", "url": "https://youtu.be/0Fwwh8GT_kc"},
+ "audience": "Professionals, trainers and lecturers new to AI tools",
+ "duration": "about 6–8 hours self-paced, plus the capstone",
+ "prerequisites": ["Basic computer skills", "Access to NotebookLM (free tier) for practice; Claude Code (paid) optional"],
+ "objectives": [
+  "Explain the difference between a study tool and a production workflow",
+  "Produce and quality-check a timestamped transcript",
+  "Apply instructional-design structure to AI-generated training",
+  "Evaluate AI-generated material for accuracy, rights and privacy",
+  "Design and document a repeatable video-to-kit workflow for your organisation"
+ ],
+ "modules": [
+  {"title": "Foundations", "level": "Foundations", "lessons": [
+   {"title": "Study tools vs production workflows", "duration": "40 min",
+    "objectives": ["Describe what NotebookLM offers for studying a video", "Explain the creator's distinction between using a tool to study and using it for work"],
+    "video_refs": [{"t": 0, "label": "Locked inside the page"}, {"t": 53, "label": "NotebookLM's strengths"}],
+    "content": "The video starts from a familiar frustration: NotebookLM gave the creator a nice summary and podcast, but \"everything stays locked inside the page\" [00:00]. The creator is fair to it: it reads a YouTube video's text, answers from the video with the source, makes audio and video overviews, mind maps, reports, review cards, quizzes, infographics and presentations, and has a free version [00:53]. The shift came when the creator used it \"for work, not for studying\" [00:53].",
+    "beyond_video": "A useful way to frame this: **study tools** help you understand a source; **production workflows** turn a source into files for other people, in a consistent format, again and again. Most people need both at different times.",
+    "key_points": ["NotebookLM: strong, source-grounded, free tier", "The problem is output portability and repeatability, not quality"],
+    "quiz": [
+     {"q": "What does \"locked inside the page\" refer to?", "options": ["Outputs stay in the tool's interface rather than becoming files you own and reuse", "The video is password-protected", "NotebookLM deletes notebooks", "The podcast cannot be played"], "answer": 0, "explain": "[00:00]"},
+     {"q": "Which task is a study task rather than a production task?", "options": ["Making 30 branded reels from a webinar", "Building a team training kit with quizzes", "Asking questions about a lecture to prepare for an exam", "Producing weekly HSE quizzes for 200 workers"], "answer": 2, "explain": "Study = understanding for yourself, which the video assigns to NotebookLM [00:53], [04:13]."},
+     {"q": "Which NotebookLM feature does the video mention?", "options": ["Rendering MP4 motion graphics from code", "A two-person audio summary like a podcast", "Learning your writing dialect from three scripts", "Downloading private videos"], "answer": 1, "explain": "[00:53]"}
+    ]},
+   {"title": "Why the transcript is the foundation", "duration": "45 min",
+    "objectives": ["Explain the yt-dlp and Whisper routes to a transcript", "Identify typical transcription errors in Arabic and technical content"],
+    "video_refs": [{"t": 113, "label": "yt-dlp and Whisper"}],
+    "content": "Claude Code, the video says, works on your device: it reads and writes files and runs tools [01:53]. yt-dlp (free, open source) pulls subtitles with the timing of every sentence; with no subtitles, the audio is downloaded and transcribed locally with Whisper. The result is a fully timed text file: \"just the foundation\" [01:53].",
+    "beyond_video": "### Quality ladder\n1. Human-uploaded subtitles: best.\n2. Auto-captions: usable, but repeat lines and miss names.\n3. Whisper: works anywhere; small models are fast but weaker on dialects.\n\n### Common errors\nNames, numbers, units, acronyms (e.g. EPC, FIDIC, BOQ), and code-switching between Arabic and English. Fix only what context makes certain; flag the rest.",
+    "key_points": ["Uploaded subtitles > auto-captions > Whisper", "Timestamps make every later claim checkable", "Always review the transcript before building on it"],
+    "quiz": [
+     {"q": "You have a lecture recording with no captions. What is the route described in the video?", "options": ["Upload it to a podcast app", "Download the audio and transcribe it with Whisper", "Use yt-dlp's subtitle option only", "Retype it manually"], "answer": 1, "explain": "[01:53]"},
+     {"q": "An auto-transcript reads \"fiddick clause 20\". The talk is about construction claims. What should you do?", "options": ["Leave it; the AI knows best", "Delete the sentence", "Correct it to FIDIC since the context makes it certain, and note the fix", "Replace it with a different clause number"], "answer": 2, "explain": "Beyond the video: fix certain errors from context, flag uncertain ones."},
+     {"q": "Which transcript source is usually most reliable?", "options": ["Subtitles uploaded by the creator", "Whisper tiny model", "Auto-captions with rolling duplicates", "A summary written from memory"], "answer": 0, "explain": "Beyond the video: human subtitles are the best starting point."}
+    ]}
+  ]},
+  {"title": "Practitioner", "level": "Practitioner", "lessons": [
+   {"title": "One link, many outputs", "duration": "50 min",
+    "objectives": ["Apply the output menu to a real need", "Compare outputs by audience and purpose"],
+    "video_refs": [{"t": 143, "label": "The output list"}],
+    "content": "The video's list from one link [02:23]: an HTML summary with links to the exact second; an A-to-Z course with exercises and quizzes; a training kit with goals, lessons, activities and evaluation; self-marking quizzes; a month of reels ideas with hooks and CTAs; scripts in your style (from three of your scripts); and new ideas beyond the video. The creator keeps all of it in a library of every video the creator learns from.",
+    "beyond_video": "Pick outputs by audience: a summary for managers, a kit for trainers, a course for self-learners, a content plan for marketing. Producing everything for every video wastes review time.",
+    "key_points": ["Match output to audience", "Every output should cite timestamps", "Keep a library so outputs stay findable"],
+    "activity": {"title": "Choose your outputs", "type": "Individual", "duration": "15 min", "steps": ["Pick one video you need for work or teaching", "Choose at most three outputs and name the audience for each"], "deliverable": "A three-line output plan"},
+    "quiz": [
+     {"q": "A department head wants a 2-minute read before a meeting. Which output fits best?", "options": ["The 30-day content plan", "The full course", "The motion video", "The summary"], "answer": 3, "explain": "Beyond the video: match output to audience. The summary is output 1 in the video [02:23]."},
+     {"q": "What makes the video's HTML summary verifiable?", "options": ["It uses brand colours", "Each point links to the exact second of the video", "It is long", "It has a podcast"], "answer": 1, "explain": "[02:23]"},
+     {"q": "What does the reels plan include for each idea, per the video?", "options": ["A hook and a call-to-action line", "A budget", "A paid ad", "A podcast"], "answer": 0, "explain": "[02:23]"}
+    ]},
+   {"title": "Branding and file ownership", "duration": "35 min",
+    "objectives": ["Set up a brand file for consistent outputs", "Explain the benefit of editable local files"],
+    "video_refs": [{"t": 80, "label": "Their template, not your branding"}, {"t": 220, "label": "Editable files"}],
+    "content": "One of the creator's complaints is that NotebookLM's result is \"in their template, not in your branding\" [01:20]. In contrast, the creator stresses that the outputs, including PowerPoint, charts and reference lists, are files you can open and edit normally [03:40].",
+    "beyond_video": "A brand file holds: organisation name, logo, 2–3 colours, a font, a footer line and a tone of voice. Saving it once means every kit and course matches. Check contrast so text stays readable.",
+    "key_points": ["Your brand, not the tool's template", "Editable files can be corrected and reused"],
+    "quiz": [
+     {"q": "Which item does NOT belong in a basic brand file?", "options": ["Logo", "Primary colour", "The trainee's exam answers", "Font"], "answer": 2, "explain": "Beyond the video."},
+     {"q": "Why does the creator value outputs as normal files?", "options": ["They are encrypted", "You can open and edit them normally", "They cannot be shared", "They only work online"], "answer": 1, "explain": "[03:40]"},
+     {"q": "Which NotebookLM limit is about branding?", "options": ["No saved workflow", "Only public videos", "Free-tier caps", "Results come in their template"], "answer": 3, "explain": "[01:20]"}
+    ]}
+  ]},
+  {"title": "Advanced", "level": "Advanced", "lessons": [
+   {"title": "Instructional design for AI-built training", "duration": "60 min",
+    "objectives": ["Apply ADDIE and Bloom's taxonomy to a generated kit", "Design quizzes that test application rather than recall"],
+    "video_refs": [{"t": 143, "label": "Kits based on instructional design standards"}],
+    "content": "The video claims the training kit has goals, lessons, activities and evaluation \"based on instructional design standards\" [02:23], with quizzes that correct themselves.",
+    "beyond_video": "### What \"standards\" should mean\n- **ADDIE**: analyse the audience before generating anything; evaluate after delivery.\n- **Bloom's verbs**: objectives should rise from explain → apply → analyse → evaluate → create.\n- **Kirkpatrick 1–2**: a reaction survey plus quizzes/exam.\n\n### Better quiz items\nUse scenarios from the learner's work, plausible wrong options from real misconceptions, one correct answer, and an explanation with the timestamp.",
+    "key_points": ["Analyse the audience first", "Objectives with rising Bloom verbs", "Scenario questions beat recall questions"],
+    "activity": {"title": "Fix a weak quiz item", "type": "Individual", "duration": "15 min", "steps": ["Take the item \"According to the video, what tool downloads subtitles?\"", "Rewrite it as a workplace scenario with three plausible options"], "deliverable": "One improved quiz item with explanation"},
+    "quiz": [
+     {"q": "Which objective is written at the highest Bloom level?", "options": ["List the four limits", "Define yt-dlp", "Describe NotebookLM", "Evaluate which tool suits your department and justify it"], "answer": 3, "explain": "Beyond the video: evaluate is a high-level verb."},
+     {"q": "What is the first ADDIE step before generating a kit?", "options": ["Analyse the audience and need", "Render the motion video", "Write the CTA", "Print the kit"], "answer": 0, "explain": "Beyond the video."},
+     {"q": "Which is the strongest quiz question?", "options": ["\"What colour is the logo?\"", "\"A colleague's video has no subtitles and is private; what should they try first?\"", "\"All of the above\"", "\"Did you like the video?\""], "answer": 1, "explain": "Scenario items test application."}
+    ]},
+   {"title": "Critical evaluation: accuracy, privacy, rights, cost", "duration": "50 min",
+    "objectives": ["Evaluate a tool comparison that is partly promotional", "Identify privacy, copyright and cost risks before adoption"],
+    "video_refs": [{"t": 220, "label": "Style vs identity"}, {"t": 253, "label": "The verdict; Claude Code is paid"}],
+    "content": "The video ends with its verdict and \"a simple note: Claude Code is considered paid\", plus a free guide in the description [04:13]. It warns to take a style, \"not someone else's content or their identity\" [03:40].",
+    "beyond_video": "- **Promotion**: free guides and subscriptions are incentives; weigh the comparison accordingly.\n- **Version drift**: both tools change features, limits and prices often.\n- **Privacy**: a local agent may still send text to a cloud model.\n- **Rights**: kits for sale should come from content you own or have permission to use.\n- **Accuracy**: an expert must review generated training before delivery.",
+    "key_points": ["Separate claims from evidence", "Check cost, privacy and rights before scaling", "Human review is not optional"],
+    "quiz": [
+     {"q": "Which detail of the video's verdict is easiest to overlook?", "options": ["NotebookLM makes podcasts", "Claude Code is paid", "Whisper exists", "Outputs are HTML"], "answer": 1, "explain": "[04:13]"},
+     {"q": "You want to sell a kit generated from a popular creator's video. What is the main risk?", "options": ["The quiz may have too many questions", "Copyright and permission to use their content", "The file is too large", "The colours may clash"], "answer": 1, "explain": "Beyond the video; consistent with the video's warning about others' content [03:40]."},
+     {"q": "Why should feature comparisons between AI tools be re-checked before a decision?", "options": ["Features, limits and prices change often", "Videos are always wrong", "Tools never change", "Only free tools change"], "answer": 0, "explain": "Beyond the video."}
+    ]}
+  ]},
+  {"title": "Expert", "level": "Expert", "lessons": [
+   {"title": "Automating with skills", "duration": "45 min",
+    "objectives": ["Explain how a skill turns repeated prompts into a saved workflow", "Design the inputs, steps and outputs of a video-to-kit skill"],
+    "video_refs": [{"t": 80, "label": "No saved workflow"}, {"t": 253, "label": "Three-step setup"}],
+    "content": "The creator's main complaint is having to repeat the same commands from scratch [01:20]. Their fix: install Claude Code, ask it to create a skill with skill-creator (\"Every time I send you a YouTube link, transcribe it and make the kit, the quiz and the content plan\"), then just send links [04:13].",
+    "beyond_video": "A good skill specifies: inputs (link or file, language, brand), steps (transcript → review → outputs), output names and folder, quality checks (every lesson has a quiz, timestamps exist), and honesty rules (mark added material). Version it and test it on 2–3 different videos.",
+    "key_points": ["A skill = saved, repeatable workflow", "Specify inputs, steps, outputs and checks", "Test on varied videos"],
+    "quiz": [
+     {"q": "Which problem from the video does a skill solve most directly?", "options": ["Repeating the same commands every time", "Podcast voice quality", "Video length", "Subtitle colour"], "answer": 0, "explain": "[01:20], [04:13]"},
+     {"q": "Which tool does the video say to use to build the skill?", "options": ["yt-dlp", "HyperFrames", "skill-creator", "NotebookLM"], "answer": 2, "explain": "[04:13]"},
+     {"q": "Which quality check belongs in a well-designed skill?", "options": ["Make every answer option the longest", "Confirm every lesson has a quiz and every timestamp exists in the video", "Remove all source links", "Skip transcript review"], "answer": 1, "explain": "Beyond the video."}
+    ]},
+   {"title": "Capstone: your organisation's video-to-kit workflow", "duration": "2–3 h",
+    "objectives": ["Create a complete pilot kit from one real video", "Evaluate it with a subject expert and a small group of learners"],
+    "video_refs": [{"t": 253, "label": "Setup steps"}],
+    "content": "Bring together everything in the course: the transcript foundation [01:53], the output menu [02:23], your brand, and the setup steps [04:13].",
+    "beyond_video": "Use a video you own or have rights to (e.g. a recorded internal briefing or one of your lectures). Keep a short log of time spent, corrections made and reviewer comments; this becomes your business case.",
+    "key_points": ["Real video, real audience", "Review before release", "Measure results"],
+    "activity": {"title": "Capstone project", "type": "Individual or pair", "duration": "2–3 h",
+     "steps": ["Choose a video and write a one-paragraph audience analysis", "Produce and review the transcript; list fixes and items to verify", "Generate a summary and a short training kit (2–3 lessons, quizzes) in your brand", "Have a subject expert review it; record changes", "Run it with 3–5 learners and collect reaction scores and quiz results", "Write a one-page recommendation: tool choice, cost, privacy, next steps"],
+     "deliverable": "Pilot kit + review log + one-page recommendation"},
+    "quiz": [
+     {"q": "Which video is the safest choice for the capstone?", "options": ["A competitor's paid course", "A recorded internal briefing you own", "A random viral video", "A film trailer"], "answer": 1, "explain": "Beyond the video: rights first."},
+     {"q": "What evidence best supports a recommendation to adopt the workflow?", "options": ["The video's verdict alone", "A colleague's opinion", "Logged time, corrections, reviewer comments and learner results from your pilot", "The number of outputs produced"], "answer": 2, "explain": "Beyond the video."},
+     {"q": "What should happen before the pilot kit reaches learners?", "options": ["Subject-expert review", "Nothing; AI output is final", "Remove the timestamps", "Convert to a podcast"], "answer": 0, "explain": "Beyond the video."}
+    ]}
+  ]}
+ ],
+ "final_exam": [
+  {"q": "Which tool does the video recommend for studying a chapter?", "options": ["Claude Code", "NotebookLM", "HyperFrames", "yt-dlp"], "answer": 1, "explain": "[04:13]"},
+  {"q": "What happens when a video has no subtitles, in the video's workflow?", "options": ["The audio is transcribed with Whisper", "The process stops", "NotebookLM is used", "Subtitles are guessed"], "answer": 0, "explain": "[01:53]"},
+  {"q": "Which is one of the four NotebookLM limits named in the video?", "options": ["It cannot answer questions", "It has no free tier", "It cannot make mind maps", "Results are in their template, not your branding"], "answer": 3, "explain": "[01:20]"},
+  {"q": "Why do timestamps matter in every output?", "options": ["They look professional", "They are required by law", "They let anyone check a claim against the video", "They reduce file size"], "answer": 2, "explain": "[02:23]"},
+  {"q": "Which objective is at the highest Bloom level?", "options": ["Design a repeatable workflow for your team", "List three outputs", "Define Whisper", "Recall the video's title"], "answer": 0, "explain": "Beyond the video."},
+  {"q": "What is the creator's warning about motion styles?", "options": ["Always use HyperFrames", "Take the style, not content or identity", "Avoid colours", "Only copy famous channels"], "answer": 1, "explain": "[03:40]"},
+  {"q": "A kit for sale is built from another creator's video. What must you check?", "options": ["Font size", "Number of quizzes", "Permission / copyright", "Podcast length"], "answer": 2, "explain": "Beyond the video."},
+  {"q": "What does \"works on your device\" leave unanswered for confidential videos?", "options": ["Whether the files are HTML", "Whether text is sent to a cloud model", "Whether the video has chapters", "Whether quizzes mark themselves"], "answer": 1, "explain": "[01:53]; cloud point is beyond the video."},
+  {"q": "What are the three setup steps in the video?", "options": ["Subscribe, comment, share", "Buy, install, uninstall", "Record, edit, upload", "Install Claude Code, create a skill with skill-creator, send links"], "answer": 3, "explain": "[04:13]"},
+  {"q": "Which is the best quiz design practice?", "options": ["Scenario questions with plausible distractors", "\"All of the above\" options", "Always making the correct answer longest", "Questions on trivial details"], "answer": 0, "explain": "Beyond the video."},
+  {"q": "Which statement about the video's comparison is fairest?", "options": ["It is neutral research", "It is useful, but partly promotional, so its claims should be checked", "It is entirely false", "It is sponsored by Google"], "answer": 1, "explain": "[00:00], [04:13]"},
+  {"q": "In the video's output list, which item needs three scripts you wrote?", "options": ["The training kit", "The HTML summary", "Scripts in your style", "The reference list"], "answer": 2, "explain": "[02:23]"}
+ ],
+ "glossary": [
+  {"term": "Study tool", "def": "A tool that helps you understand a source yourself (e.g. NotebookLM Q&A)."},
+  {"term": "Production workflow", "def": "A repeatable process that turns a source into files for other people."},
+  {"term": "Skill", "def": "Saved instructions and scripts that Claude Code runs for a recurring task."},
+  {"term": "Whisper", "def": "Speech-to-text model that can run locally."},
+  {"term": "yt-dlp", "def": "Open-source tool that downloads video, audio or subtitles."},
+  {"term": "ADDIE / Bloom / Kirkpatrick", "def": "Design model / objective verbs / evaluation levels used in professional training."}
+ ]
+}

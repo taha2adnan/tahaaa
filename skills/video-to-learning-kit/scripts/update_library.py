@@ -33,7 +33,10 @@ def main():
     if (folder / "summary.md").exists():
         txt = (folder / "summary.md").read_text(encoding="utf-8")
         m = re.search(r"##[^\n]*\n+(.+?)(\n\n|\n#)", txt, re.S)
-        summary = (m.group(1) if m else "").strip()[:300]
+        summary = re.sub(r"[*_`#>]|\[(\d+:)?\d+:\d+\]", "", (m.group(1) if m else "")).strip()
+        summary = re.sub(r"\s+", " ", summary)
+        if len(summary) > 300:
+            summary = summary[:300].rsplit(" ", 1)[0] + "…"
     db[str(folder)] = {"title": meta.get("title") or folder.name, "url": meta.get("url"),
                        "channel": meta.get("channel"), "added": datetime.date.today().isoformat(),
                        "files": files, "summary": summary}

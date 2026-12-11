@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explainer: NotebookLM vs Claude Code for turning videos into learning material</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1f4e79;--s:#c9a227;--a:#2e7d32;--bg:#f7f7f5;--tx:#1d1d1f;--mut:#5b5b60}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx);line-height:1.7}
+a{color:var(--p)}
+.hero{background:linear-gradient(135deg,var(--p),#143552);color:#fff;padding:56px 20px 44px}
+.wrap{max-width:920px;margin:auto;padding:0 4px}
+.tag{display:inline-block;background:var(--s);color:#111;font-weight:700;font-size:.8rem;padding:2px 12px;border-radius:99px}
+.hero h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.25;margin:.4em 0 .3em}
+.hero p{opacity:.92;margin:.3em 0;max-width:720px}
+.hero a{color:#fff}
+main{padding:12px 20px 40px}
+section{background:#fff;border-radius:14px;padding:22px 26px;margin:22px 0;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+h2{color:var(--p);margin:.1em 0 .6em;border-bottom:2px solid var(--s);padding-bottom:6px;font-size:1.4rem}
+h3{color:var(--p);margin:1em 0 .3em;font-size:1.1rem}
+.ts{display:inline-block;font-size:.8rem;font-weight:600;background:#eef3f8;color:var(--p);border-radius:99px;padding:0 8px;text-decoration:none;white-space:nowrap}
+.big{font-size:1.15rem;border-inline-start:5px solid var(--s);padding:6px 16px;background:#fbf8ee;border-radius:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:1px solid #e3e3e3;border-radius:12px;padding:14px 16px}
+.card h3{margin-top:0}
+.card.nb{border-top:5px solid #7a7a80}.card.cc{border-top:5px solid var(--p)}
+ul{padding-inline-start:1.2em;margin:.4em 0}
+svg{width:100%;height:auto;display:block;margin:10px 0}
+.diagram{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){.diagram svg{width:680px;max-width:none}}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e6e6e6;vertical-align:top}
+th{background:#f1f4f8;color:var(--p)}
+td.w{font-weight:600}
+.note{background:#fff7e0;border-inline-start:5px solid var(--s);padding:10px 14px;border-radius:8px;font-size:.95rem}
+.beyond{background:#eef6ee;border-inline-start:5px solid var(--a);padding:10px 14px;border-radius:8px;font-size:.95rem}
+.beyond b.lbl,.note b.lbl{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+dl dt{font-weight:700;color:var(--p);margin-top:10px} dl dd{margin:0}
+ol.moments li{margin:6px 0}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:20px}
+@media (max-width:640px){.grid2{grid-template-columns:1fr} section{padding:18px 16px} th,td{padding:6px}}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact} section{box-shadow:none;break-inside:avoid-page}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="tag">Explainer</span>
+<h1>NotebookLM or Claude Code? Turning one video into learning material</h1>
+<p>What an Arabic video claims about the two tools, how its "one link → many files" workflow works, and what to check before you adopt it.</p>
+<p style="font-size:.9rem;opacity:.8">Source: <a href="https://youtu.be/0Fwwh8GT_kc" target="_blank" rel="noopener">youtu.be/0Fwwh8GT_kc</a> (Arabic; built from an English rendering). Timestamps link to the video. Green boxes mark material from outside the video.</p>
+</div></header>
+
+<main class="wrap">
+
+<section>
+<h2>The big idea</h2>
+<p class="big">Use NotebookLM to <b>study</b> a video. Use an agent such as Claude Code when you need to <b>produce</b> files for other people, in your own brand, the same way every time. <a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=253s" target="_blank" rel="noopener">04:13</a></p>
+<p>The creator frames it as a personal story: NotebookLM gave the creator "a nice summary, a nice podcast", but "everything stays locked inside the page" <a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=0s" target="_blank" rel="noopener">00:00</a>. Claude Code, the creator says, produces the same video's transcript, kit, quizzes, content plan and more as files on their own device.</p>
+</section>
+
+<section>
+<h2>1. Two tools, two jobs</h2>
+<div class="grid2">
+<div class="card nb"><h3>NotebookLM: what it does well</h3>
+<ul>
+<li>Paste a YouTube link; it reads the video's text</li>
+<li>Answers questions <b>from the video itself</b>, with the source</li>
+<li>Audio "podcast" overview, video overview, mind map, reports, review cards, quizzes, infographics, presentations</li>
+<li>Free version, good for a student</li>
+</ul>
+<a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=53s" target="_blank" rel="noopener">00:53</a></div>
+<div class="card cc"><h3>Claude Code: how the video describes it</h3>
+<ul>
+<li>"Not a chat": an assistant that <b>works on your device</b></li>
+<li>Reads files, writes files, runs tools</li>
+<li>Outputs are normal, editable files in your branding</li>
+<li>Can save the workflow as a reusable skill</li>
+<li>Paid</li>
+</ul>
+<a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=113s" target="_blank" rel="noopener">01:53</a> <a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=253s" target="_blank" rel="noopener">04:13</a></div>
+</div>
+<h3>The four limits the video gives for NotebookLM at work <a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=80s" target="_blank" rel="noopener">01:20</a></h3>
+<ol>
+<li>Only the video's text, and only <b>public videos with subtitles</b></li>
+<li>Results in <b>their template</b>, not your branding</li>
+<li>A <b>limit per notebook</b> on the free account</li>
+<li><b>No saved workflow</b>: the same commands from scratch every time (the creator's most important point)</li>
+</ol>
+<div class="beyond"><b class="lbl">Beyond the video</b>NotebookLM also accepts uploaded audio files and transcribes them, so a video without subtitles can often be handled by uploading its audio. Limits and features of both tools change; check them on the day you decide.</div>
+</section>
+
+<section>
+<h2>2. The foundation: a timed transcript</h2>
+<div class="diagram"><svg viewBox="0 0 860 210" role="img" aria-label="Diagram: a YouTube link goes to yt-dlp; if subtitles exist they become a timed transcript, otherwise audio goes to Whisper which produces the transcript">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f4e79"/></marker></defs>
+<rect x="10" y="80" width="140" height="56" rx="10" fill="#1f4e79"/><text x="80" y="113" fill="#fff" font-size="16" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">YouTube link</text>
+<line x1="150" y1="108" x2="210" y2="108" stroke="#1f4e79" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="215" y="80" width="150" height="56" rx="10" fill="#fff" stroke="#1f4e79" stroke-width="2"/><text x="290" y="104" fill="#1f4e79" font-size="15" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">yt-dlp</text><text x="290" y="124" fill="#555" font-size="12" text-anchor="middle" font-family="Inter,sans-serif">subtitles?</text>
+<line x1="365" y1="96" x2="634" y2="56" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#ar)"/><text x="420" y="52" fill="#2e7d32" font-size="13" font-weight="700" font-family="Inter,sans-serif">yes: timed lines</text>
+<line x1="365" y1="122" x2="425" y2="160" stroke="#b26a00" stroke-width="2.5" marker-end="url(#ar)"/><text x="402" y="134" fill="#b26a00" font-size="13" font-weight="700" font-family="Inter,sans-serif">no</text>
+<rect x="430" y="140" width="170" height="56" rx="10" fill="#fff" stroke="#b26a00" stroke-width="2"/><text x="515" y="164" fill="#b26a00" font-size="15" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">audio → Whisper</text><text x="515" y="184" fill="#555" font-size="12" text-anchor="middle" font-family="Inter,sans-serif">transcribed locally</text>
+<line x1="600" y1="165" x2="690" y2="90" stroke="#b26a00" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="640" y="20" width="210" height="64" rx="10" fill="#c9a227"/><text x="745" y="48" fill="#111" font-size="15" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Timed transcript</text><text x="745" y="68" fill="#111" font-size="12" text-anchor="middle" font-family="Inter,sans-serif">every line has [mm:ss]</text>
+</svg></div>
+<p>yt-dlp (free, open source) pulls the subtitles with the timing of every sentence; if there are none, the audio is transcribed on your device with Whisper. "This is just the foundation" <a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=113s" target="_blank" rel="noopener">01:53</a>.</p>
+<div class="beyond"><b class="lbl">Beyond the video</b>The agent and files are local, but the language model runs in the provider's cloud, so the transcript text is sent there. Check your company's data rules for confidential project or client videos. Machine transcripts also miss Arabic names and technical terms; review before building on them.</div>
+</section>
+
+<section>
+<h2>3. One link, many files</h2>
+<div class="diagram"><svg viewBox="0 0 860 270" role="img" aria-label="Diagram: the transcript in the centre feeds eight outputs">
+<rect x="330" y="105" width="200" height="60" rx="12" fill="#c9a227"/><text x="430" y="141" font-size="16" font-weight="700" text-anchor="middle" fill="#111" font-family="Inter,sans-serif">Timed transcript</text>
+<g font-family="Inter,sans-serif" font-size="13" text-anchor="middle">
+<g stroke="#1f4e79" stroke-width="1.6"><line x1="330" y1="120" x2="210" y2="40"/><line x1="330" y1="135" x2="210" y2="135"/><line x1="330" y1="150" x2="210" y2="230"/><line x1="430" y1="105" x2="430" y2="58"/><line x1="530" y1="120" x2="650" y2="40"/><line x1="530" y1="135" x2="650" y2="135"/><line x1="530" y1="150" x2="650" y2="230"/><line x1="430" y1="165" x2="430" y2="212"/></g>
+<rect x="30" y="18" width="180" height="44" rx="9" fill="#1f4e79"/><text x="120" y="45" fill="#fff">1 HTML summary</text>
+<rect x="30" y="113" width="180" height="44" rx="9" fill="#1f4e79"/><text x="120" y="140" fill="#fff">2 Course A→Z</text>
+<rect x="30" y="208" width="180" height="44" rx="9" fill="#1f4e79"/><text x="120" y="235" fill="#fff">3 Training kit</text>
+<rect x="340" y="14" width="180" height="44" rx="9" fill="#1f4e79"/><text x="430" y="41" fill="#fff">4 Self-marking quizzes</text>
+<rect x="650" y="18" width="180" height="44" rx="9" fill="#1f4e79"/><text x="740" y="45" fill="#fff">5 30-day reels plan</text>
+<rect x="650" y="113" width="180" height="44" rx="9" fill="#1f4e79"/><text x="740" y="140" fill="#fff">6 Scripts in your style</text>
+<rect x="650" y="208" width="180" height="44" rx="9" fill="#1f4e79"/><text x="740" y="235" fill="#fff">7 New ideas</text>
+<rect x="340" y="212" width="180" height="44" rx="9" fill="#2e7d32"/><text x="430" y="239" fill="#fff">8 Motion video (MP4)</text>
+</g>
+</svg></div>
+<table>
+<tr><th>Output</th><th>What the video says</th><th>Needs</th></tr>
+<tr><td class="w">HTML summary</td><td>Each point links to the exact second it was discussed <a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=143s" target="_blank" rel="noopener">02:23</a></td><td>Transcript</td></tr>
+<tr><td class="w">Course</td><td>A to Z, each lesson with an exercise and a quiz</td><td>Transcript (+ added material)</td></tr>
+<tr><td class="w">Training kit</td><td>Goals, lessons, activities, evaluation "based on instructional design standards"; for your team, for sale, or as a free gift for clients</td><td>Transcript, brand</td></tr>
+<tr><td class="w">Quizzes</td><td>Interactive, mark themselves</td><td>Transcript</td></tr>
+<tr><td class="w">Content plan</td><td>A month of reels ideas, each with a hook and call to action</td><td>Transcript</td></tr>
+<tr><td class="w">Scripts in your style</td><td>Learns your dialect, sentence length, openings and endings</td><td>3 of your own scripts</td></tr>
+<tr><td class="w">New ideas</td><td>What the video did not say; what you can add</td><td>Transcript</td></tr>
+<tr><td class="w">Motion video</td><td>Analyses colours, fonts, rhythm, transitions; code with HyperFrames; MP4 <a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=220s" target="_blank" rel="noopener">03:40</a></td><td>Reference video, HyperFrames</td></tr>
+</table>
+<p>Also mentioned: PowerPoint, charts and reference lists, "files you can open and edit normally" <a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=220s" target="_blank" rel="noopener">03:40</a>.</p>
+</section>
+
+<section>
+<h2>4. Worked example: a contracts team</h2>
+<p><b>Situation.</b> A contracts department in an oil &amp; gas construction company records a 15-minute internal briefing on handling variation orders. It is private and has no subtitles. They want a short branded training session with a quiz for 30 site engineers, and to repeat this monthly.</p>
+<ol>
+<li><b>Tool choice.</b> By the video's criteria (no subtitles, own branding, repeatable) this points to Claude Code <a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=253s" target="_blank" rel="noopener">04:13</a>.</li>
+<li><b>Data check</b> <i>(beyond the video)</i>: confirm the company allows sending the transcript to a cloud AI provider.</li>
+<li><b>Transcript.</b> Whisper transcribes the audio <a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=113s" target="_blank" rel="noopener">01:53</a>; a contracts engineer corrects clause names and amounts.</li>
+<li><b>Outputs.</b> Summary for managers, training kit with quizzes for engineers.</li>
+<li><b>Review and run</b> <i>(beyond the video)</i>: the contracts manager approves the kit; quiz results and a 4-question reaction survey measure the session.</li>
+</ol>
+<p>If instead one engineer just wanted to understand a public FIDIC webinar for themselves, NotebookLM would do the job for free.</p>
+</section>
+
+<section>
+<h2>5. Common mistakes</h2>
+<ul>
+<li><b>Treating the comparison as neutral.</b> The video promotes a free guide and asks for subscriptions; the cost of Claude Code comes up once, at the end <a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=253s" target="_blank" rel="noopener">04:13</a>.</li>
+<li><b>Skipping transcript review.</b> Every output inherits transcript errors.</li>
+<li><b>Presenting added material as the video's.</b> A 5-minute video cannot fill a course; label what you add.</li>
+<li><b>Selling kits built on other people's videos</b> without permission. The creator also warns against taking others' content or identity <a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=220s" target="_blank" rel="noopener">03:40</a>.</li>
+<li><b>Assuming "on your device" means "private".</b> The model runs in the cloud.</li>
+<li><b>Producing every output for every video.</b> Choose outputs by audience.</li>
+</ul>
+<div class="note"><b class="lbl">Claims to verify</b>NotebookLM's subtitle-only limit (audio upload exists), free-tier numbers, Claude Code pricing, HyperFrames' current status, and "this video was made the same way" <a class="ts" href="https://youtu.be/0Fwwh8GT_kc?t=220s" target="_blank" rel="noopener">03:40</a>.</div>
+</section>
+
+<section>
+<h2>Glossary</h2>
+<dl>
+<dt>NotebookLM</dt><dd>Google's tool that answers from the sources you upload and generates summaries, audio overviews, quizzes and more.</dd>
+<dt>Claude Code</dt><dd>Anthropic's paid AI assistant that works on your computer: reads and writes files, runs tools.</dd>
+<dt>Agent</dt><dd>An AI that takes actions (runs tools, edits files), not only replies in chat.</dd>
+<dt>yt-dlp</dt><dd>Free, open-source tool that downloads videos, audio or subtitles.</dd>
+<dt>Whisper</dt><dd>Speech-to-text model that can run locally.</dd>
+<dt>Skill</dt><dd>Saved instructions and scripts Claude Code reuses for a recurring task; created with skill-creator.</dd>
+<dt>HyperFrames</dt><dd>As named in the video: writes a video as code and renders it to MP4.</dd>
+<dt>Hook / CTA</dt><dd>Opening seconds that grab attention / the call to action at the end of a post.</dd>
+</dl>
+</section>
+
+<section>
+<h2>Watch the key moments</h2>
+<ol class="moments">
+<li><a href="https://youtu.be/0Fwwh8GT_kc?t=0s" target="_blank" rel="noopener">00:00</a> The problem: everything stays locked inside NotebookLM</li>
+<li><a href="https://youtu.be/0Fwwh8GT_kc?t=53s" target="_blank" rel="noopener">00:53</a> What NotebookLM does well</li>
+<li><a href="https://youtu.be/0Fwwh8GT_kc?t=80s" target="_blank" rel="noopener">01:20</a> Four limits for work use</li>
+<li><a href="https://youtu.be/0Fwwh8GT_kc?t=113s" target="_blank" rel="noopener">01:53</a> Claude Code, yt-dlp and Whisper</li>
+<li><a href="https://youtu.be/0Fwwh8GT_kc?t=143s" target="_blank" rel="noopener">02:23</a> Everything one link produces</li>
+<li><a href="https://youtu.be/0Fwwh8GT_kc?t=220s" target="_blank" rel="noopener">03:40</a> Motion graphics and the style-vs-identity warning</li>
+<li><a href="https://youtu.be/0Fwwh8GT_kc?t=253s" target="_blank" rel="noopener">04:13</a> Verdict, "Claude Code is paid", three-step setup</li>
+</ol>
+</section>
+</main>
+<footer>Explainer built from the video's transcript. Claims are attributed to the video; green boxes are added context.</footer>
+</body></html>
