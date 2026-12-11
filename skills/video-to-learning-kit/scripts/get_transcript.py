@@ -25,6 +25,7 @@ import sys
 from pathlib import Path
 
 CAPTION_EXT = {".vtt", ".srt"}
+TEXT_EXT = {".txt", ".md"}
 MEDIA_EXT = {".mp4", ".mkv", ".webm", ".mov", ".mp3", ".m4a", ".wav", ".ogg", ".opus", ".flac", ".aac"}
 
 
@@ -68,6 +69,33 @@ def parse_captions(text: str):
             emitted_recent = emitted_recent[-4:]
         if new_lines:
             segs.append({"start": round(start, 2), "end": round(end, 2), "text": " ".join(new_lines)})
+    return segs
+
+
+_STAMP = re.compile(r"^\s*[\(\[]?((?:\d{1,2}:)?\d{1,2}:\d{2})[\)\]]?\s*[-–—:]?\s*(.*)$")
+
+
+def parse_plain(text: str, total_sec=None):
+    """Parse a pasted transcript with timestamps, as copied from YouTube's "Show transcript"
+    panel or written by hand. Accepts "(0:00) text", "[00:00] text", "0:00 text", or a stamp
+    on its own line with the text on the following lines. Lines before the first stamp are skipped."""
+    segs, cur_t, buf = [], None, []
+
+    def push():
+        if cur_t is not None and buf:
+            segs.append({"start": float(cur_t), "end": None, "text": re.sub(r"\s+", " ", " ".join(buf)).strip()})
+
+    for line in text.replace("\r", "").split("\n"):
+        m = _STAMP.match(line)
+        if m:
+            push()
+            cur_t, buf = _ts_to_sec(m.group(1)), ([m.group(2)] if m.group(2).strip() else [])
+        elif cur_t is not None and line.strip():
+            buf.append(line.strip())
+    push()
+    for i, sg in enumerate(segs):
+        nxt = segs[i + 1]["start"] if i + 1 < len(segs) else (total_sec or sg["start"] + max(5, len(sg["text"].split()) / 2.5))
+        sg["end"] = round(nxt, 2)
     return segs
 
 
@@ -214,6 +242,13 @@ def main():
         if p.suffix.lower() in CAPTION_EXT:
             segs = parse_captions(p.read_text(encoding="utf-8", errors="replace"))
             meta.update(transcript_source=f"file{p.suffix}", transcript_language="as-file")
+        elif p.suffix.lower() in TEXT_EXT:
+            raw = p.read_text(encoding="utf-8", errors="replace")
+            segs = parse_plain(raw)
+            m = re.search(r"https?://(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)[\w-]+", raw)
+            if m:
+                meta["url"] = m.group(0)
+            meta.update(transcript_source="pasted-text", transcript_language="as-file")
         elif p.suffix.lower() in MEDIA_EXT:
             segs, lang = whisper(p, a.whisper_model, langs[0] if len(langs) == 1 else None)
             meta.update(transcript_source=f"whisper-{a.whisper_model}", transcript_language=lang)

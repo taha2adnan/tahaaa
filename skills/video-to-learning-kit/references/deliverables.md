@@ -12,6 +12,8 @@ comes from it, so the reader can check it.
 5. Quizzes (rules shared by 3 and 4)
 6. 30-day content plan — `content_plan.md` + `content_plan.csv`
 7. Scripts in the user's style — `scripts_in_my_style.md`
+8. New ideas beyond the video — `ideas_beyond.md`
+9. Slides, charts, references
 
 ---
 
@@ -59,6 +61,12 @@ Same renderer as the training kit (`scripts/build_kit.py`), with `"type": "cours
 
 `"type": "training-kit"`. This is for a trainer delivering a session to a team, so it adds what
 a facilitator needs:
+
+Follow standard instructional design, so the kit is fit to sell or give to clients:
+ADDIE logic (analyse the audience → design objectives → develop → deliver → evaluate),
+objectives written with Bloom's verbs that rise across the kit, and evaluation at Kirkpatrick
+levels 1–2 (a short reaction survey in the last lesson's facilitator notes, plus the quizzes and final
+exam for learning). Say in the kit's subtitle or first lesson which standards it follows.
 
 - `audience`, total `duration`, `prerequisites` at kit level.
 - Per lesson: `duration` (realistic minutes), objectives, content, key points,
@@ -108,3 +116,20 @@ Needs 2–3 scripts the user wrote. If they have not given any, ask for them. Do
 
 Keep the user's dialect if their samples use one (e.g. Iraqi, Levantine, Gulf); otherwise use
 Modern Standard Arabic.
+
+## 8. New ideas beyond the video — `ideas_beyond.md`
+
+Not a summary: what the video did **not** say. Sections: *Gaps* (questions a sharp viewer would
+ask that the video leaves open), *Counter-points* (where the claims are weak, one-sided or out
+of date), *Extensions* (5–10 ideas the user could add, applied to their own field and audience
+if you know it), and *Angles for original content* (positions the user could take that differ
+from the video). Everything here is your analysis: say so at the top, and keep it separate from
+what the video says.
+
+## 9. Slides, charts, references
+
+Only when asked. Slides: use the `pptx` skill if available (one idea per slide, brand colours,
+speaker notes carry the detail). Charts: only for real numbers that the video gives, with
+timestamps in the caption; never chart invented data. References: `references.md` listing
+every tool, link, person, standard and source the video mentions (with `[mm:ss]`), plus the
+links from the video description in `meta.json`, marked "from description".

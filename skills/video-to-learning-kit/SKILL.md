@@ -13,7 +13,7 @@ invented and anyone can check a claim against the video.
 
 Read the request and pick deliverables. If the user only pastes a link with something like "make
 everything" / "اعمل كل شي", produce the **standard pack**: transcript, summary, explainer page,
-training kit with quizzes, 30-day content plan. Two outputs need something only the user has, so
+training kit with quizzes, 30-day content plan, new ideas beyond the video. Two outputs need something only the user has, so
 offer them rather than guess:
 
 - **Scripts in my style:** needs 2–3 of the user's own scripts.
@@ -37,7 +37,9 @@ pip install -U yt-dlp faster-whisper      # once; ffmpeg must also be installed
 python <skill>/scripts/get_transcript.py "<url or file>" --out out/<name>/work --langs ar,en
 ```
 
-The script tries uploaded subtitles, then YouTube's auto-captions (cleaning their rolling
+It also accepts a pasted transcript saved as `.txt` (YouTube's "Show transcript" text, or lines
+like `(0:00) text` / `[00:00] text`). Save what the user pasted to a file and pass that file.
+For a URL, the script tries uploaded subtitles, then YouTube's auto-captions (cleaning their rolling
 duplicate lines), then downloads the audio and runs faster-whisper. It writes `transcript.md`
 (readable, `[mm:ss]` per paragraph), `transcript.json` (segments), `transcript.srt` and `meta.json`
 (title, channel, duration, chapters, description, and **which source was used**).
@@ -70,7 +72,9 @@ Read `references/deliverables.md` for the exact structure of each one. In short:
 | Training kit | `training_kit.html` | Write `kit.json`, render with `build_kit.py` (`"type":"training-kit"`) |
 | 30-day content plan | `content_plan.md` + `.csv` | Day, theme, format, hook, message, CTA, source moment |
 | Scripts in my style | `scripts_in_my_style.md` | Style profile from the user's samples, then scripts |
+| New ideas beyond the video | `ideas_beyond.md` | Gaps, counter-points, extensions, original angles |
 | Motion video | `storyboard.md` (+ MP4) | See `references/motion.md` |
+| Slides / charts / references | `slides.pptx`, `references.md` | On request; `pptx` skill for slides |
 
 Render a course or kit like this:
 
@@ -98,7 +102,15 @@ These outputs get handed to trainees, clients and followers, so a mistake spread
 - **Don't copy another creator's identity.** Restyle content in the user's brand. Style analysis
   extracts principles (pacing, structure, colour logic); it doesn't clone a channel's look.
 
-## 4. Check, then report
+## 4. Add to the library
+
+Every processed video goes into the user's library, so all their kits stay findable in one place:
+
+```bash
+python <skill>/scripts/update_library.py out/<name> --library out/library
+```
+
+## 5. Check, then report
 
 Before you finish: open each HTML file (or screenshot it with Playwright if available) to confirm
 it renders and the RTL layout is right. Confirm every lesson has a quiz, and that every timestamp
