@@ -1,0 +1,13 @@
+{
+  "name": "Your organisation",
+  "logo": "logo.png",
+  "primary": "#1f4e79",
+  "secondary": "#c9a227",
+  "accent": "#2e7d32",
+  "background": "#f7f7f5",
+  "text": "#1d1d1f",
+  "font_ar": "Tajawal",
+  "font_en": "Inter",
+  "footer": "© Your organisation — for internal training use",
+  "voice": "Formal, clear, respectful. Short sentences. Practical examples from the reader's field."
+}

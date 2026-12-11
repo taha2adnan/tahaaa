@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: ar-training-kit-branded
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  An Arabic, right-to-left, self-contained HTML training kit using the colours and name from brand.json, with overall objectives, lessons grounded in the video with timestamps, an activity per lesson, an interactive quiz after every lesson, and material added beyond the video clearly marked. A timestamped transcript is also delivered.

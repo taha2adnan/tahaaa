@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: en-summary-and-content-plan
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A summary with [mm:ss] timestamps that flags the video's unverified claims (e.g. the 70% time saving) and a 30-day content plan (CSV/Excel-friendly and readable markdown) with a distinct hook and CTA for every day, tailored to an oil & gas contract manager on LinkedIn and Instagram.
