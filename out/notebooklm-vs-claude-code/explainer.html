@@ -43,9 +43,31 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:20px}
 @media (max-width:640px){.grid2{grid-template-columns:1fr} section{padding:18px 16px} th,td{padding:6px}}
 @media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact} section{box-shadow:none;break-inside:avoid-page}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;700&family=Amiri:wght@400;600;700&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#2f7a76;--s:#8c9296;--a:#4f9d98;--bg:#f8f9f8;--tx:#2a2e31;--line:#e2e5e4}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+/* use class="cover" on the hero and wrap its content in class="wrap"; module headings as section.module>h2 */
+.cover{background:#fff}
+h1,h2,h3,.lesson h3{font-family:"Cormorant Garamond",serif;font-weight:700;letter-spacing:.01em}.cover{background:#fff;color:var(--tx);border-bottom:1px solid var(--line)}.cover h1{color:var(--p)} .cover p.sub{color:#6b7075}.kind{background:transparent;color:var(--p);border:1px solid var(--p);font-weight:600}.facts div{background:var(--bg);border:1px solid var(--line)} .facts a{color:var(--p)}.logo{background:transparent;padding:0}.bar{border-bottom:1px solid var(--line)} h2{border-bottom:1px solid var(--line)}.lvl{background:color-mix(in srgb,var(--p) 12%,#fff);color:var(--p)}.lesson,.toc{box-shadow:none;border:1px solid var(--line)}.cover{position:relative;overflow:hidden}.cover::after{content:'';position:absolute;top:0;bottom:0;right:0;width:42%;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%232f7a76' stroke-width='1.0' opacity='0.22'%3E%3Cpath d='M19.84,19.84H44.16V44.16H19.84Z'/%3E%3Cpath d='M32.0,14.803328L49.196672,32.0L32.0,49.196672L14.803328,32.0Z'/%3E%3Ccircle cx='32.0' cy='32.0' r='5.472'/%3E%3C/g%3E%3Cpath d='M0,0h1.6v1.6H0zM62.4,0h1.6v1.6h-1.6zM0,62.4h1.6v1.6H0zM62.4,62.4h1.6v1.6h-1.6z' fill='%232f7a76' opacity='0.22'/%3E%3C/svg%3E");background-size:64px;-webkit-mask-image:linear-gradient(to right,transparent,#000 75%);mask-image:linear-gradient(to right,transparent,#000 75%)}.cover .wrap{position:relative;z-index:1}section.module>h2::before{content:'';display:inline-block;width:20px;height:20px;margin-inline-end:10px;vertical-align:-3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='%232f7a76' stroke-width='1.5' opacity='1'%3E%3Cpath d='M6.2,6.2H13.8V13.8H6.2Z'/%3E%3Cpath d='M10.0,4.626040000000001L15.37396,10.0L10.0,15.37396L4.626040000000001,10.0Z'/%3E%3Ccircle cx='10.0' cy='10.0' r='1.71'/%3E%3C/g%3E%3Cpath d='M0,0h1.6v1.6H0zM18.4,0h1.6v1.6h-1.6zM0,18.4h1.6v1.6H0zM18.4,18.4h1.6v1.6h-1.6z' fill='%232f7a76' opacity='1'/%3E%3C/svg%3E") no-repeat center/contain}.toc h2 .ico,section.module>h2 .ico{display:none}footer{position:relative;padding-top:40px}footer::before{content:'';position:absolute;top:12px;left:50%;width:120px;height:16px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%232f7a76' stroke-width='1.0' opacity='0.6'%3E%3Cpath d='M4.96,4.96H11.04V11.04H4.96Z'/%3E%3Cpath d='M8.0,3.700832L12.299168,8.0L8.0,12.299168L3.700832,8.0Z'/%3E%3Ccircle cx='8.0' cy='8.0' r='1.368'/%3E%3C/g%3E%3Cpath d='M0,0h1.6v1.6H0zM14.4,0h1.6v1.6h-1.6zM0,14.4h1.6v1.6H0zM14.4,14.4h1.6v1.6h-1.6z' fill='%232f7a76' opacity='0.6'/%3E%3C/svg%3E") repeat-x center/16px}
+</style>
+
+<style>
+.hero{background:#fff;color:var(--tx);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero h1{color:var(--p);font-family:"Cormorant Garamond",serif;font-weight:700}
+.hero p,.hero .src{color:#6b7075} .hero a{color:var(--p)}
+.tag{background:transparent;color:var(--p);border:1px solid var(--p);font-weight:600}
+h2,h3{font-family:"Cormorant Garamond",serif} h2{border-bottom:1px solid var(--line);font-size:1.6rem}
+.big{border-inline-start-color:var(--p);background:color-mix(in srgb,var(--p) 6%,#fff)}
+.note{background:#f4f5f5;border-inline-start-color:var(--s)}
+.beyond{background:color-mix(in srgb,var(--a) 8%,#fff);border-inline-start-color:var(--a)}
+.ts{background:color-mix(in srgb,var(--p) 9%,#fff)}
+th{background:#f3f5f4}
+.card,.sec,section{box-shadow:none}
+</style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
+<header class="hero cover"><div class="wrap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNjAiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCAyNjAgNjQiPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJmN2E3NiIgc3Ryb2tlLXdpZHRoPSIyLjIiPgogICAgPHJlY3QgeD0iMTQiIHk9IjE0IiB3aWR0aD0iMzYiIGhlaWdodD0iMzYiLz4KICAgIDxyZWN0IHg9IjE0IiB5PSIxNCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSg0NSAzMiAzMikiLz4KICAgIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjYuNSIgZmlsbD0iIzJmN2E3NiIgc3Ryb2tlPSJub25lIi8+CiAgPC9nPgogIDx0ZXh0IHg9IjcyIiB5PSI0MyIgZm9udC1mYW1pbHk9IidDb3Jtb3JhbnQgR2FyYW1vbmQnLCBHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIzNCIgZm9udC13ZWlnaHQ9IjYwMCIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiMyYTJlMzEiPlRhaGFhYTwvdGV4dD4KICA8bGluZSB4MT0iNzIiIHkxPSI1MiIgeDI9IjE4NiIgeTI9IjUyIiBzdHJva2U9IiM4YzkyOTYiIHN0cm9rZS13aWR0aD0iMSIvPgo8L3N2Zz4K" alt="Tahaaa" style="height:52px;display:block;margin-bottom:18px">
 <span class="tag">Explainer</span>
 <h1>NotebookLM or Claude Code? Turning one video into learning material</h1>
 <p>What an Arabic video claims about the two tools, how its "one link → many files" workflow works, and what to check before you adopt it.</p>

@@ -69,8 +69,56 @@ L10N = {
 DEFAULT_BRAND = {
     "name": "", "logo": "", "primary": "#1f4e79", "secondary": "#c9a227", "accent": "#2e7d32",
     "background": "#f7f7f5", "text": "#1d1d1f",
-    "font_ar": "Tajawal", "font_en": "Inter", "footer": ""
+    "font_ar": "Tajawal", "font_en": "Inter", "footer": "",
+    "font_heading_ar": "", "font_heading_en": "",   # optional display fonts for titles
+    "cover_style": "bold",                          # "bold" (solid colour) | "light" (white, minimal)
+    "ornament": "",                                 # "" | "khatam" (eight-point star pattern)
+    "line": "#e3e5e6"
 }
+
+
+def star_svg(color, size=48, opacity=0.18, stroke=1.0):
+    """Eight-point star (khatam): two overlapping squares, one turned 45 degrees."""
+    c, h = size / 2, size * 0.19
+    d = h * 1.4142
+    sq = f"M{c-h},{c-h}H{c+h}V{c+h}H{c-h}Z"
+    di = f"M{c},{c-d}L{c+d},{c}L{c},{c+d}L{c-d},{c}Z"
+    dot = f"M0,0h1.6v1.6H0zM{size-1.6},0h1.6v1.6h-1.6zM0,{size-1.6}h1.6v1.6H0zM{size-1.6},{size-1.6}h1.6v1.6h-1.6z"
+    svg = (f"<svg xmlns='http://www.w3.org/2000/svg' width='{size}' height='{size}' viewBox='0 0 {size} {size}'>"
+           f"<g fill='none' stroke='{color}' stroke-width='{stroke}' opacity='{opacity}'><path d='{sq}'/><path d='{di}'/>"
+           f"<circle cx='{c}' cy='{c}' r='{h*0.45}'/></g><path d='{dot}' fill='{color}' opacity='{opacity}'/></svg>")
+    return "url(\"data:image/svg+xml," + svg.replace("#", "%23").replace("<", "%3C").replace(">", "%3E") + "\")"
+
+
+def brand_css(b):
+    """Extra CSS for the optional light cover and ornament."""
+    css = []
+    hf = b.get("_heading_font")
+    if hf:
+        css.append(f'h1,h2,h3,.lesson h3{{font-family:"{hf}",serif;font-weight:700;letter-spacing:.01em}}')
+    if b.get("cover_style") == "light":
+        css.append(".cover{background:#fff;color:var(--tx);border-bottom:1px solid var(--line)}"
+                   ".cover h1{color:var(--p)} .cover p.sub{color:#6b7075}"
+                   ".kind{background:transparent;color:var(--p);border:1px solid var(--p);font-weight:600}"
+                   ".facts div{background:var(--bg);border:1px solid var(--line)} .facts a{color:var(--p)}"
+                   ".logo{background:transparent;padding:0}"
+                   ".bar{border-bottom:1px solid var(--line)} h2{border-bottom:1px solid var(--line)}"
+                   ".lvl{background:color-mix(in srgb,var(--p) 12%,#fff);color:var(--p)}"
+                   ".lesson,.toc{box-shadow:none;border:1px solid var(--line)}")
+    if b.get("ornament") == "khatam":
+        side = "left" if b.get("_rtl") else "right"
+        css.append(f".cover{{position:relative;overflow:hidden}}"
+                   f".cover::after{{content:'';position:absolute;top:0;bottom:0;{side}:0;width:42%;pointer-events:none;"
+                   f"background:{star_svg(b['primary'], 64, .22)};background-size:64px;"
+                   f"-webkit-mask-image:linear-gradient(to {side},transparent,#000 75%);mask-image:linear-gradient(to {side},transparent,#000 75%)}}"
+                   f".cover .wrap{{position:relative;z-index:1}}"
+                   f"section.module>h2::before{{content:'';display:inline-block;width:20px;height:20px;margin-inline-end:10px;vertical-align:-3px;"
+                   f"background:{star_svg(b['primary'], 20, 1, 1.5)} no-repeat center/contain}}"
+                   f".toc h2 .ico,section.module>h2 .ico{{display:none}}"
+                   f"footer{{position:relative;padding-top:40px}}"
+                   f"footer::before{{content:'';position:absolute;top:12px;left:50%;width:120px;height:16px;transform:translateX(-50%);"
+                   f"background:{star_svg(b['primary'], 16, .6)} repeat-x center/16px}}")
+    return "".join(css)
 
 
 def esc(s):
@@ -174,6 +222,8 @@ def build(kit, brand, base: Path):
     rtl = lang in RTL
     b = {**DEFAULT_BRAND, **(brand or {})}
     font = b["font_ar"] if rtl else b["font_en"]
+    b["_rtl"] = rtl
+    b["_heading_font"] = (b.get("font_heading_ar") if rtl else b.get("font_heading_en")) or ""
     src = kit.get("source") or {}
     url = src.get("url")
     kind = T["kit"] if kit.get("type") == "training-kit" else T["course"]
@@ -229,7 +279,7 @@ def build(kit, brand, base: Path):
 
     if kit.get("final_exam"):
         toc.append(f'<li class="tm"><a href="#final">{T["final"]}</a></li>')
-        body.append(f'<section class="module" id="final"><h2>🏁 {T["final"]}</h2><div class="box quiz" data-quiz="final">'
+        body.append(f'<section class="module" id="final"><h2><span class="ico">🏁 </span>{T["final"]}</h2><div class="box quiz" data-quiz="final">'
                     f'{quiz_html(kit["final_exam"], "final", T)}<p class="qscore"></p></div></section>')
     if kit.get("glossary"):
         toc.append(f'<li class="tm"><a href="#glossary">{T["glossary"]}</a></li>')
@@ -257,7 +307,7 @@ def build(kit, brand, base: Path):
     logo = logo_src(b.get("logo"), base)
     logo_html = f'<img class="logo" src="{esc(logo)}" alt="{esc(b["name"])}">' if logo else ""
     objectives = "".join(f"<li>{inline(o)}</li>" for o in kit.get("objectives", []))
-    fonts_q = "&".join(f"family={f.replace(' ', '+')}:wght@400;700" for f in {b['font_ar'], b['font_en']})
+    fonts_q = "&".join(f"family={f.replace(' ', '+')}:wght@400;700" for f in {b['font_ar'], b['font_en'], b.get('font_heading_ar'), b.get('font_heading_en')} if f)
 
     return f"""<!DOCTYPE html>
 <html lang="{esc(lang)}" dir="{'rtl' if rtl else 'ltr'}">
@@ -267,7 +317,7 @@ def build(kit, brand, base: Path):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{fonts_q}&display=swap" rel="stylesheet">
 <style>
-:root{{--p:{b['primary']};--s:{b['secondary']};--a:{b['accent']};--bg:{b['background']};--tx:{b['text']};}}
+:root{{--line:{b.get('line', '#e3e5e6')};--p:{b['primary']};--s:{b['secondary']};--a:{b['accent']};--bg:{b['background']};--tx:{b['text']};}}
 *{{box-sizing:border-box}}
 body{{margin:0;font-family:"{font}",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--tx);line-height:1.75}}
 a{{color:var(--p)}}
@@ -307,6 +357,7 @@ h2{{color:var(--p);border-bottom:2px solid var(--s);padding-bottom:6px;margin-to
 .qscore{{font-weight:700;color:var(--p)}}
 dl dt{{font-weight:700;color:var(--p);margin-top:8px}} dl dd{{margin-inline-start:0}}
 footer{{text-align:center;padding:24px;opacity:.7;font-size:.85rem}}
+{brand_css(b)}
 @media print{{.bar,.btn{{display:none}} .lesson{{break-inside:avoid-page;box-shadow:none}} details{{display:block}} .cover{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}}}
 </style>
 </head>
@@ -318,7 +369,7 @@ footer{{text-align:center;padding:24px;opacity:.7;font-size:.85rem}}
 <button class="btn ghost" type="button" onclick="resetAll()">{T['reset']}</button>
 <button class="btn ghost" type="button" onclick="window.print()">{T['print']}</button></div>
 <main class="layout">
-<div class="toc"><h2 style="margin-top:.3em">🎯 {T['objectives']}</h2><ul>{objectives}</ul>
+<div class="toc"><h2 style="margin-top:.3em"><span class="ico">🎯 </span>{T['objectives']}</h2><ul>{objectives}</ul>
 <h2>{T['contents']}</h2><ol>{''.join(toc)}</ol></div>
 {''.join(body)}
 </main>
@@ -363,8 +414,31 @@ scores();
 </body></html>"""
 
 
+def css_snippet(brand, rtl):
+    """Brand CSS for hand-written pages (explainer etc.): fonts link, :root variables, ornament."""
+    b = {**DEFAULT_BRAND, **(brand or {})}
+    b["_rtl"] = rtl
+    b["_heading_font"] = (b.get("font_heading_ar") if rtl else b.get("font_heading_en")) or ""
+    fams = [f for f in {b["font_ar"], b["font_en"], b.get("font_heading_ar"), b.get("font_heading_en")} if f]
+    q = "&".join(f"family={f.replace(' ', '+')}:wght@400;600;700" for f in fams)
+    body = b["font_ar"] if rtl else b["font_en"]
+    return (f'<link href="https://fonts.googleapis.com/css2?{q}&display=swap" rel="stylesheet">\n<style>\n'
+            f":root{{--p:{b['primary']};--s:{b['secondary']};--a:{b['accent']};--bg:{b['background']};"
+            f"--tx:{b['text']};--line:{b.get('line', '#e3e5e6')}}}\n"
+            f'body{{font-family:"{body}",system-ui,sans-serif;background:var(--bg);color:var(--tx)}}\n'
+            f"/* use class=\"cover\" on the hero and wrap its content in class=\"wrap\"; module headings as section.module>h2 */\n"
+            f".cover{{background:#fff}}\n{brand_css(b)}\n</style>")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    if len(sys.argv) > 1 and sys.argv[1] == "--print-css":
+        ap.add_argument("--print-css", action="store_true")
+        ap.add_argument("--brand", required=True)
+        ap.add_argument("--rtl", action="store_true")
+        a = ap.parse_args()
+        print(css_snippet(json.loads(Path(a.brand).read_text(encoding="utf-8")), a.rtl))
+        return
     ap.add_argument("kit")
     ap.add_argument("--brand")
     ap.add_argument("--out", default="training_kit.html")

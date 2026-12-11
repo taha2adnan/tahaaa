@@ -26,6 +26,8 @@ Also settle two things, asking only if the request doesn't say:
   for "my identity / بهويتي", ask for name, logo file, 2–3 colours and a font, then save their
   answers as `brand.json` (format: `assets/brand.example.json`) so later runs reuse them. Otherwise
   use the neutral default.
+  brand.json also takes `cover_style` ("bold" or "light"), `ornament` ("khatam": a subtle
+  eight-point-star band, or ""), and heading fonts `font_heading_ar` / `font_heading_en`.
 
 Put everything in one output folder named after the video (e.g. `out/<short-title>/`), with the
 working files in `out/<short-title>/work/`.

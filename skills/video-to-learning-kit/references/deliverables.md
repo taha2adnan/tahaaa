@@ -36,8 +36,11 @@ pricing that may change, and anything stated without evidence. Be fair, not cyni
 
 ## 2. Explainer page — `explainer.html`
 
-One self-contained HTML file (inline CSS, no build step; Google Fonts link allowed), using the
-brand colours if a brand file exists. Structure: hero (title, one-line promise, source link) →
+One self-contained HTML file (inline CSS, no build step; Google Fonts link allowed). If a brand
+file exists, start the page's <head> with the output of
+`python <skill>/scripts/build_kit.py --print-css --brand brand.json [--rtl]`. It gives the
+fonts, colour variables and ornament, so the explainer matches the kit. Give the hero
+`class="cover"` with its content in `class="wrap"`, and embed the logo as a data URI. Structure: hero (title, one-line promise, source link) →
 "the big idea" → concept sections with simple diagrams drawn in inline SVG or CSS boxes where a
 picture beats a paragraph → worked example → common mistakes → glossary → "watch the key moments"
 list linking to `url?t=<seconds>s`. Right-to-left (`dir="rtl"`) for Arabic. Readable on a phone.

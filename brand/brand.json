@@ -1,0 +1,18 @@
+{
+  "name": "Tahaaa",
+  "logo": "logo.svg",
+  "primary": "#2f7a76",
+  "secondary": "#8c9296",
+  "accent": "#4f9d98",
+  "background": "#f8f9f8",
+  "text": "#2a2e31",
+  "line": "#e2e5e4",
+  "font_ar": "IBM Plex Sans Arabic",
+  "font_en": "Inter",
+  "font_heading_ar": "Amiri",
+  "font_heading_en": "Cormorant Garamond",
+  "cover_style": "light",
+  "ornament": "khatam",
+  "footer": "Tahaaa — taha2adnan",
+  "voice": "Formal, clear and respectful. Minimal wording, precise terms. Examples from construction contracts, oil & gas projects and architecture technology."
+}

@@ -9,5 +9,10 @@
   "font_ar": "Tajawal",
   "font_en": "Inter",
   "footer": "© Your organisation — for internal training use",
-  "voice": "Formal, clear, respectful. Short sentences. Practical examples from the reader's field."
+  "voice": "Formal, clear, respectful. Short sentences. Practical examples from the reader's field.",
+  "line": "#e3e5e6",
+  "font_heading_ar": "Amiri",
+  "font_heading_en": "Cormorant Garamond",
+  "cover_style": "light",
+  "ornament": "khatam"
 }
