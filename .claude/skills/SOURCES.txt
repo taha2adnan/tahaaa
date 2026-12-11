@@ -1,0 +1,3 @@
+dickwu/apple-design-skill @ 244c446
+emilkowalski/skills @ 8191efe
+Installed by copying (reviewed first): apple-design (dickwu, full), and from emilkowalski/skills: apple-design -> renamed apple-motion, emil-design-eng, animate. MIT licences included.

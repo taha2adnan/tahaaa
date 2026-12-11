@@ -105,15 +105,77 @@ def brand_css(b):
                    ".bar{border-bottom:1px solid var(--line)} h2{border-bottom:1px solid var(--line)}"
                    ".lvl{background:color-mix(in srgb,var(--p) 12%,#fff);color:var(--p)}"
                    ".lesson,.toc{box-shadow:none;border:1px solid var(--line)}")
+    if b.get("cover_style") == "apple":
+        # Apple-style theme, from the apple-design (HIG tokens) and apple-motion skills:
+        # system font first, grouped gray background, white rounded cards, glass toolbar,
+        # size-specific tracking (never on Arabic: letter-spacing breaks letter joining),
+        # pill buttons with press feedback, ease-out motion, reduced-motion and dark mode.
+        rtl = b.get("_rtl")
+        track_l = "0" if rtl else "-0.025em"
+        track_m = "0" if rtl else "-0.015em"
+        css.append(
+            ":root{--grp:#f5f5f7;--cell:#fff;--lab2:rgba(60,60,67,.72);--sep:rgba(60,60,67,.18);"
+            "--inset:#f5f5f7;--ok:#248a3d;--bad:#d70015;--fill2:rgba(120,120,128,.12);--ease:cubic-bezier(.23,1,.32,1);--r-lg:22px;--r-md:14px}"
+            f'body{{font-family:-apple-system,BlinkMacSystemFont,system-ui,"{b["_body_font"]}","Segoe UI",sans-serif;'
+            "background:var(--grp);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}"
+            "h1,h2,h3,.lesson h3{font-family:inherit;font-optical-sizing:auto}"
+            ".cover{background:var(--cell);color:var(--tx);padding:72px 24px 56px;border:0}"
+            f".cover h1{{color:var(--tx);font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.08;letter-spacing:{track_l};font-weight:700;margin:.35em 0 .3em}}"
+            ".cover p.sub{color:var(--lab2);font-size:1.25rem;line-height:1.45;max-width:46em}"
+            ".kind{background:transparent;color:var(--p);border:0;padding:0;font-weight:600;font-size:.95rem;border-radius:0}"
+            ".logo{background:transparent;padding:0;max-height:44px}"
+            ".facts{gap:0;margin-top:36px;background:var(--grp);border-radius:var(--r-md);overflow:hidden}"
+            ".facts div{background:transparent;border:0;border-radius:0;padding:14px 18px;border-inline-start:1px solid var(--sep)}"
+            ".facts div:first-child{border-inline-start:0} .facts b{color:var(--lab2);opacity:1;font-weight:500;font-size:.8rem}"
+            ".facts a{color:var(--p)}"
+            ".bar{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);"
+            "border-bottom:.5px solid var(--sep);padding:10px 24px}"
+            ".bar .prog{height:6px;background:var(--fill2)} .bar .prog i{background:var(--p);transition:width .5s var(--ease)}"
+            ".layout{max-width:980px;padding:32px 20px}"
+            f"h2{{color:var(--tx);border:0;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.15;letter-spacing:{track_m};font-weight:700;margin:2.2em 0 .6em}}"
+            ".toc,.lesson{background:var(--cell);border:0;border-radius:var(--r-lg);box-shadow:none;padding:28px 32px}"
+            ".toc a{text-decoration:none} .toc .tm{font-weight:600}"
+            ".lesson header .num{color:var(--lab2);font-weight:500;text-transform:none}"
+            f".lesson h3{{color:var(--tx);font-size:1.6rem;line-height:1.2;letter-spacing:{track_m};font-weight:700;margin:.15em 0 .2em}}"
+            ".dur{color:var(--lab2);opacity:1}"
+            ".box{border:0;background:var(--inset);border-radius:var(--r-md);padding:14px 20px}"
+            ".box h4{font-size:.8rem;font-weight:600;color:var(--lab2);text-transform:uppercase;letter-spacing:.04em}"
+            ".activity{background:color-mix(in srgb,var(--a) 10%,var(--cell))} .beyond{background:color-mix(in srgb,var(--p) 6%,var(--cell))}"
+            ".quiz{background:transparent;padding:0}"
+            ".q{border:0;background:var(--inset);border-radius:var(--r-md);padding:16px 18px}"
+            ".opt{background:var(--cell);border-radius:0;margin:0;padding:12px 14px;border-bottom:.5px solid var(--sep);"
+            "transition:background-color .2s var(--ease)}"
+            ".opt:first-of-type{border-radius:12px 12px 0 0} .opt:last-of-type{border-radius:0 0 12px 12px;border-bottom:0}"
+            ".opt:hover{background:#fafafa} .opt input{accent-color:var(--p)}"
+            ".opt.ok{outline:0;background:color-mix(in srgb,var(--ok) 12%,var(--cell));border-inline-start:3px solid var(--ok)}"
+            ".opt.bad{outline:0;background:color-mix(in srgb,var(--bad) 12%,var(--cell));border-inline-start:3px solid var(--bad)}"
+            ".btn{border-radius:999px;padding:9px 20px;font-weight:600;font-size:.95rem;"
+            "transition:transform .16s var(--ease),background-color .2s var(--ease)}"
+            ".btn:active{transform:scale(.97)} .btn.ghost{border:0;background:var(--fill2);color:var(--p)}"
+            ".q .check{margin-top:12px}"
+            ".fb{animation:fbIn .35s var(--ease)} .fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}"
+            "@keyframes fbIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}"
+            ".chip{background:var(--fill2);color:var(--p);font-weight:500}"
+            ".lvl{background:var(--fill2);color:var(--lab2);font-weight:500}"
+            "footer{color:var(--lab2);opacity:1}"
+            "@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}"
+            "@media (prefers-color-scheme:dark){:root{--grp:#000;--cell:#1c1c1e;--lab2:rgba(235,235,245,.6);--sep:rgba(84,84,88,.6);"
+            "--fill2:rgba(120,120,128,.24);--tx:#f5f5f7;--bg:#000;--inset:#2c2c2e;--ok:#30d158;--bad:#ff6961}"
+            ".bar{background:rgba(28,28,30,.72)} .opt:hover{background:#2c2c2e}"
+            ".opt{background:#1c1c1e}"
+            ".activity{background:color-mix(in srgb,var(--a) 16%,#2c2c2e)} .beyond{background:color-mix(in srgb,var(--p) 16%,#2c2c2e)}"
+            "a,.facts a,.kind,.chip{color:color-mix(in srgb,var(--p) 55%,#fff)} .btn{background:var(--p)}}"
+            "@media print{.cover{padding:32px 0}.toc,.lesson{border:1px solid #ddd}}")
     if b.get("ornament") == "khatam":
         side = "left" if b.get("_rtl") else "right"
         css.append(f".cover{{position:relative;overflow:hidden}}"
                    f".cover::after{{content:'';position:absolute;top:0;bottom:0;{side}:0;width:42%;pointer-events:none;"
-                   f"background:{star_svg(b['primary'], 64, .22)};background-size:64px;"
+                   f"background:{star_svg(b['primary'], 64, .13 if b.get('cover_style') == 'apple' else .22)};background-size:64px;"
                    f"-webkit-mask-image:linear-gradient(to {side},transparent,#000 75%);mask-image:linear-gradient(to {side},transparent,#000 75%)}}"
                    f".cover .wrap{{position:relative;z-index:1}}"
+                   + ("" if b.get("cover_style") == "apple" else
                    f"section.module>h2::before{{content:'';display:inline-block;width:20px;height:20px;margin-inline-end:10px;vertical-align:-3px;"
-                   f"background:{star_svg(b['primary'], 20, 1, 1.5)} no-repeat center/contain}}"
+                   f"background:{star_svg(b['primary'], 20, 1, 1.5)} no-repeat center/contain}}")+
                    f".toc h2 .ico,section.module>h2 .ico{{display:none}}"
                    f"footer{{position:relative;padding-top:40px}}"
                    f"footer::before{{content:'';position:absolute;top:12px;left:50%;width:120px;height:16px;transform:translateX(-50%);"
@@ -223,6 +285,7 @@ def build(kit, brand, base: Path):
     b = {**DEFAULT_BRAND, **(brand or {})}
     font = b["font_ar"] if rtl else b["font_en"]
     b["_rtl"] = rtl
+    b["_body_font"] = b["font_ar"] if rtl else b["font_en"]
     b["_heading_font"] = (b.get("font_heading_ar") if rtl else b.get("font_heading_en")) or ""
     src = kit.get("source") or {}
     url = src.get("url")
@@ -418,6 +481,7 @@ def css_snippet(brand, rtl):
     """Brand CSS for hand-written pages (explainer etc.): fonts link, :root variables, ornament."""
     b = {**DEFAULT_BRAND, **(brand or {})}
     b["_rtl"] = rtl
+    b["_body_font"] = b["font_ar"] if rtl else b["font_en"]
     b["_heading_font"] = (b.get("font_heading_ar") if rtl else b.get("font_heading_en")) or ""
     fams = [f for f in {b["font_ar"], b["font_en"], b.get("font_heading_ar"), b.get("font_heading_en")} if f]
     q = "&".join(f"family={f.replace(' ', '+')}:wght@400;600;700" for f in fams)

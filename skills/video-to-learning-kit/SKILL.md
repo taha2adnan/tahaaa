@@ -26,7 +26,8 @@ Also settle two things, asking only if the request doesn't say:
   for "my identity / بهويتي", ask for name, logo file, 2–3 colours and a font, then save their
   answers as `brand.json` (format: `assets/brand.example.json`) so later runs reuse them. Otherwise
   use the neutral default.
-  brand.json also takes `cover_style` ("bold" or "light"), `ornament` ("khatam": a subtle
+  brand.json also takes `cover_style` ("bold", "light", or "apple": Apple-like system type,
+  grouped cards, glass toolbar, dark mode and reduced motion), `ornament` ("khatam": a subtle
   eight-point-star band, or ""), and heading fonts `font_heading_ar` / `font_heading_en`.
 
 Put everything in one output folder named after the video (e.g. `out/<short-title>/`), with the
@@ -98,6 +99,11 @@ fixed, not ignored. Set `source.duration_sec` so that last check can run. Text f
 light markdown (**bold**, *italic*, `code`, lists). When a lesson teaches a calculation, add a
 small `tool_html` widget (e.g. a U-value or payback calculator): learners remember what they
 can try out.
+
+**Design quality.** When the `apple-design`, `apple-motion` or `emil-design-eng` skills are
+installed, read them before hand-writing a page (explainer, landing page). Use them to check
+hierarchy, spacing, contrast (WCAG AA 4.5:1 for text), touch targets and motion. Never apply
+negative letter-spacing to Arabic text: it breaks the joins between letters.
 
 ## 3. Honesty rules (why they matter)
 
