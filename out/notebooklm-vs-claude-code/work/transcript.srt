@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:30,000
+I used to put every video I learn from into NotebookLM. A nice summary, a nice podcast, and then everything stays locked inside the page. Now, look at the same video with one sentence for Claude Code: a full transcript, a training kit, quizzes, a content plan, scripts in my style, and even a motion graphics video, and they are all files on my device in my own branding. In this video, I will show you how, step by step, and the guide, a complete guide, is for free.
+
+2
+00:00:30,000 --> 00:00:53,000
+First, I will show you what NotebookLM does well, honestly, and then where it stops, and after that, how Claude Code transcribes any video and what it outputs for you from one link. And at the end, an honest comparison of who each tool is for. If you are interested in AI tools for your work, subscribe; it takes less than a second.
+
+3
+00:00:53,000 --> 00:01:20,000
+Let me be fair. NotebookLM is an excellent tool. You paste a YouTube link, and it reads the video text. You ask it, and it answers you from the video itself, and it has the source. And it has an audio summary like a podcast between two people, and a video summary, mind map, reports, review cards, quizzes, infographics, and presentations. And there is a free version for the student who wants to study. But when I started using it for work, not for studying, I stopped.
+
+4
+00:01:20,000 --> 00:01:53,000
+First, it only reads the video text. And only public videos that have subtitles. A private video or one without subtitles, we cannot import it. Second, the result is in their template, not in your branding. Third, the free account has a limit for every notebook. And fourth, and this is the most important, every time you repeat the same commands from scratch. There is no workflow that is saved and works by itself every time. That is where Claude Code comes in.
+
+5
+00:01:53,000 --> 00:02:23,000
+It is not a chat; it is an assistant that works on your device. It reads files, writes files, and runs tools. The first tool is yt-dlp, free and open source. You give it the link, and it pulls the subtitles with the timing of every sentence. And if the video has no subtitles, don't worry, it downloads the audio and transcribes it on your device with Whisper. The result is a full text file, and every line is timed, and this is just the foundation.
+
+6
+00:02:23,000 --> 00:03:40,000
+Now the story starts from one link. Look at what it outputs. The first: a summary and explanation on an HTML page, where every point has a link to the second (part) that was talked about. The second: a course from A to Z, every lesson with an exercise and a quiz. The third: a full training kit, goals, lessons, activities, and evaluation based on instructional design standards. And you use this for three things: to train your team, sell it as a digital product, or give it as a free gift to bring in clients. The fourth: interactive quizzes that correct themselves. All of this I have in a complete library from every video I learn from. The fifth, and for the business owner, it is gold: a content plan from the same video. It outputs Reels ideas for a whole month, every idea with a hook and a call-to-action line. The sixth: scripts in your style. You give it three scripts you wrote by hand; it learns your dialect, your sentence length, how you start and end, and it writes you a new script as if you wrote it. New ideas, not just summarizing. What was not said in the video and what you can add to it. And the eighth, which you will never expect.
+
+7
+00:03:40,000 --> 00:04:13,000
+Motion graphics. You liked the motion style in a certain video; it analyzes the colors, fonts, rhythm, and transitions, and it makes you a motion video in the same spirit about your idea. It writes code with HyperFrames and renders it as an MP4 on your device. This video you are watching now was made the same way. But be careful, take the style, not someone else's content or their identity. And besides that, PowerPoint presentations, charts, and a list of references—all of them are files you can open and edit normally.
+
+8
+00:04:13,000 --> 00:05:21,400
+So who is better? Let me be honest. The easiest start and the free version is NotebookLM. And the audio podcast is also NotebookLM. But files on your device in your branding? Claude Code. Video without subtitles? Claude Code. Scripts in your style and motion video? Claude Code. And a workflow that is saved and repeated? Claude Code. So if you want to study, a chapter, NotebookLM is excellent. If you are building training for your team, or content, or a product, here, officially, goodbye NotebookLM. And a simple note: Claude Code is considered paid. So how to build the same setup? Three steps. The first: download Claude Code, the link is in the description. The second: tell it to create a skill with skill-creator: "Every time I send you a YouTube link, transcribe it and make the kit, the quiz, and the content plan." The third: from now on, you send the link and that's it. The comprehensive guide and the sentences, all literally for free, are in the description.
+
