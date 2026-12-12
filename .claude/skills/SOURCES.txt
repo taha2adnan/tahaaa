@@ -1,3 +1,4 @@
 dickwu/apple-design-skill @ 244c446
 emilkowalski/skills @ 8191efe
 Installed by copying (reviewed first): apple-design (dickwu, full), and from emilkowalski/skills: apple-design -> renamed apple-motion, emil-design-eng, animate. MIT licences included.
+lemo-opuscar: from lemomo-ai/lemo-opuscar @ 439b98a (plugin/skills/lemo-opuscar). Reviewed: no hooks, no MCP servers. setup.sh clones the ~257 MB style library to ~/lemo-opuscar and, for a clone it made itself, fetches and hard-resets to upstream main on every run. Licence: code MIT; docs CC BY-NC 4.0 with an added permission to use them for your own commercial films; films you make are yours. Clawd (Anthropic's character) is not licensed: avoid the Mascot Screencast style.

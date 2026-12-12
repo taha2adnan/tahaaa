@@ -1,4 +1,13 @@
-# Motion-graphics video (HyperFrames)
+# Motion-graphics video (HyperFrames or Lemo-Opuscar)
+
+Two code-based engines can render the video. Pick by what the user wants:
+- **Lemo-Opuscar** (`lemo-opuscar` skill, ~100 named looks: watercolor, ink wash, woodcut,
+  blueprint/engineering briefing, satellite briefing, exploded teardown ...). Use it when the user names a
+  style or wants a finished short film with narration and music. It directs the film itself: hand over
+  to that skill with the topic, length, style and brand.json colours. Needs Node, ffmpeg 7+, Python 3.11+.
+  Some styles draw with an image generator (through the Codex CLI or images the user supplies). Say so before
+  choosing one. Don't use its Mascot Screencast style: the character in it is not licensed for reuse.
+- **HyperFrames** (below): motion graphics and kinetic text from a storyboard, and editing the user's own footage.
 
 HyperFrames (HeyGen, Apache-2.0, github.com/heygen-com/hyperframes) turns HTML/CSS/JS animations
 into deterministic MP4 files. It publishes its own agent skills, and those skills hold the current
